@@ -172,3 +172,18 @@ cython_debug/
 # inferred result
 *.wav
 *.mp3
+
+# Docker volumes and cache
+pytorch_cache/
+huggingface_cache/
+
+# API test outputs
+test_output.mp3
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

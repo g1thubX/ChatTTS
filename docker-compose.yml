@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  chattts-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chattts-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTORCH_ENABLE_MPS_FALLBACK=1
+    volumes:
+      - ./app:/app/app
+      - ./ChatTTS:/app/ChatTTS
+      - pytorch_cache:/root/.cache/torch
+      - huggingface_cache:/root/.cache/huggingface
+    networks:
+      - chattts-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  pytorch_cache:
+  huggingface_cache:
+
+networks:
+  chattts-network:
+    driver: bridge
